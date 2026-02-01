@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let totalRequests = 0;
+      let successCount = 0;
+      let rejectedCount = 0;
+      let pendingCount = 0;
+
+      let choice;
+
+      do {
+        choice = prompt("Có yêu cầu đặt mượn trước mới không? (có/không)");
+        switch (choice) {
+          case "có":
+            totalRequests++;
+            let readerName = prompt("Tên bạn đọc:");
+            let bookID = prompt("Mã sách muốn đặt trước:");
+            let bookTitle = prompt("Tên sách:");
+
+            let waitDays;
+            do {
+              waitDays = Number(prompt("Số ngày dự kiến chờ (số nguyên ≥ 1):"));
+              if (isNaN(waitDays) || waitDays < 1) {
+                alert("Vui lòng nhập số ngày hợp lệ (≥ 1)!");
+              }
+            } while (isNaN(waitDays) || waitDays < 1);
+
+            let priority;
+            do {
+              priority = Number(
+                prompt(
+                  `Nhập mức ưu tiên:
+                  1: Sinh viên
+                  2: Giảng viên
+                  3: Đặc cách`,
+                ),
+              );
+              if (priority !== 1 && priority !== 2 && priority !== 3) {
+                alert("Vui lòng chỉ nhập số 1, 2 hoặc 3!");
+              }
+            } while (priority !== 1 && priority !== 2 && priority !== 3);
+            alert(`Xử lý yêu cầu của: ${readerName} (Sách: ${bookTitle})`);
+
+            if (waitDays > 45) {
+              alert("Từ chối: Thời gian chờ quá lâu (>45 ngày)");
+              rejectedCount++;
+            } else if (priority === 3) {
+              alert("Đặt trước thành công - Ưu tiên đặc cách cao nhất");
+              successCount++;
+            } else if (priority === 2 && waitDays <= 30) {
+              alert("Đặt trước thành công - Ưu tiên giảng viên/nghiên cứu");
+              successCount++;
+            } else if (priority === 1 && waitDays <= 21) {
+              alert("Đặt trước thành công");
+              successCount++;
+            } else {
+              alert("Đặt trước tạm thời - Chờ xét duyệt thêm");
+              pendingCount++;
+            }
+            break;
+
+          case "không":
+            alert("Kết thúc ca làm việc. Đang lập báo cáo...");
+            break;
+
+          default:
+            alert("Vui lòng chỉ nhập 'có' hoặc 'không'!");
+            break;
+        }
+      } while (choice !== "không");
+      alert("BÁO CÁO TỔNG HỢP CA LÀM VIỆC");
+      alert(`Tổng số yêu cầu đã xử lý: ${totalRequests}`);
+      alert(`Số đặt trước thành công: ${successCount}`);
+      alert(`Số yêu cầu bị từ chối: ${rejectedCount}`);
+      alert(`Số yêu cầu chờ xét duyệt: ${pendingCount}`);
+    </script>
+  </body>
+</html>

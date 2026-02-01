@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let TotalChecked = 0;
+      let MissingCount = 0;
+      let OutOfStockCount = 0;
+      let HighStockCount = 0;
+      let NormalStockCount = 0;
+
+      let ContinueSession;
+
+      do {
+        ContinueSession = prompt("Tiếp tục kiểm kê sách tiếp theo? (có/không)");
+        if (ContinueSession === "có") {
+          TotalChecked++;
+          let BookID;
+          do {
+            BookID = prompt("Mã sách (không được để trống):");
+            if (!BookID || BookID.trim() === "") {
+              alert("Mã sách không được để trống!");
+            }
+          } while (!BookID || BookID.trim() === "");
+
+          let BookName = prompt("Tên sách:");
+          let ActualQuantity;
+          do {
+            ActualQuantity = Number(
+              prompt("Số lượng thực tế đang có trong kho:"),
+            );
+            if (isNaN(ActualQuantity) || ActualQuantity < 0) {
+              alert("Vui lòng nhập số nguyên ≥ 0!");
+            }
+          } while (isNaN(ActualQuantity) || ActualQuantity < 0);
+
+          let Status;
+
+          do {
+            Status = Number(
+              prompt(`
+        Tình trạng sách:
+        1.Bình thường
+        2.Mất`),
+            );
+            if (Status !== 1 && Status !== 2) {
+              alert("Vui lòng chỉ nhập 1 hoặc 2!");
+            }
+          } while (Status !== 1 && Status !== 2);
+          alert(`Kiểm kê Mã: ${BookID} | Tên: ${BookName}`);
+
+          if (Status === 2) {
+            alert("Sách mất");
+            MissingCount++;
+          } else if (Status === 1 && ActualQuantity === 0) {
+            alert("Sách hết (vẫn còn trong hệ thống)");
+            OutOfStockCount++;
+          } else if (Status === 1 && ActualQuantity >= 10) {
+            alert("Sách tồn kho nhiều");
+            HighStockCount++;
+          } else if (
+            Status === 1 &&
+            ActualQuantity >= 1 &&
+            ActualQuantity <= 9
+          ) {
+            alert("Sách tồn kho bình thường");
+            NormalStockCount++;
+          }
+        } else if (ContinueSession !== "không") {
+          alert("Vui lòng chỉ nhập 'có' hoặc 'không'!");
+        }
+      } while (ContinueSession !== "không");
+
+      alert("BÁO CÁO TỔNG HỢP KIỂM KÊ");
+      alert(`Tổng số sách đã kiểm kê: ${TotalChecked} cuốn`);
+      alert(`Số sách mất: ${MissingCount} cuốn`);
+      alert(`Số sách hết hàng: ${OutOfStockCount} cuốn`);
+      alert(`Số sách tồn kho nhiều (>=10): ${HighStockCount} cuốn`);
+      alert(`Số sách tồn kho bình thường (1-9): ${NormalStockCount} cuốn`);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let number;
+      let DayAmount;
+      let countLate = 0;
+      do {
+        number = prompt("Hôm nay có bao nhiêu lượt trả sách");
+        if (isNaN(number) || number < 1) {
+          console.log("Nhap lai gia tri lon hon 0");
+        }
+      } while (isNaN(number) || number < 1);
+      for (let i = 1; i <= number; i++) {
+        let UserName = prompt("Tên người mượn");
+        let BookName = prompt("Tên sách");
+        do {
+          DayAmount = Number(prompt("Số ngày đã mượn thực tế"));
+
+          if (DayAmount < 1) {
+            console.log("không hợp lệ");
+          }
+        } while (DayAmount < 1);
+
+        console.log(
+          `Tên người mượn: ${UserName} | Tên sách: ${BookName} | Số ngày mượn: ${DayAmount}`,
+        );
+
+        if (DayAmount <= 14) {
+          console.log("Trả đúng hạn");
+        } else if (DayAmount <= 21) {
+          console.log("Trả muộn nhẹ. Phạt nhắc nhở");
+          countLate++;
+        } else {
+          console.log("Quá hạn nghiêm trọng. Cần ghi biên bản phạt");
+          countLate++;
+        }
+      }
+      console.log(`Tổng số lượt trả sách: ${number}`);
+      console.log(`Số lượt trả muộn: ${countLate}`);
+    </script>
+  </body>
+</html>

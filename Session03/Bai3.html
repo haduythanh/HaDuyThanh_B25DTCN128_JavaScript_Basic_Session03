@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let choice;
+      let dayExp = 0;
+      let dayAmount = 0;
+      let successExp = 0;
+      let failExp = 0;
+      do {
+        choice = prompt("Có yêu cầu gia hạn mới không? (có/không)");
+        switch (choice) {
+          case "có":
+            let nameUser = prompt("Tên bạn đọc");
+            let bookName = prompt("Tên sách");
+            do {
+              dayAmount = Number(prompt("Số ngày đã mượn hiện tại"));
+              dayExp = Number(prompt("Số ngày muốn gia hạn thêm"));
+              if (
+                dayAmount < 1 ||
+                dayExp < 1 ||
+                isNaN(dayAmount) ||
+                isNaN(dayExp)
+              ) {
+                alert("Vui lòng nhập số nguyên ≥ 1");
+              }
+            } while (
+              dayAmount < 1 ||
+              dayExp < 1 ||
+              isNaN(dayAmount) ||
+              isNaN(dayExp)
+            );
+
+            let addDay = dayAmount + dayExp;
+
+            alert(`
+              Tên người mượn: ${nameUser}
+              Tên sách: ${bookName}
+              Số ngày mượn: ${dayAmount}
+              Gia hạn thêm: ${dayExp}`);
+
+            if (addDay > 60) {
+              alert(
+                "Không được gia hạn: Tổng thời gian vượt quá 60 ngày tối đa",
+              );
+              failExp++;
+            } else if (addDay > 30) {
+              alert("Không được gia hạn: Đã mượn quá lâu (>45 ngày)");
+              failExp++;
+            } else {
+              alert("Gia hạn thành công");
+              successExp++;
+            }
+            break;
+
+          case "không":
+            alert(`Số lần gia hạn thành công: ${successExp}`);
+            alert(`Số lần gia hạn không thành công: ${failExp}`);
+            alert("Kết thúc chương trình");
+            break;
+
+          default:
+            alert("Nhập lại lựa chọn (có / không)");
+            break;
+        }
+      } while (choice !== "không");
+    </script>
+  </body>
+</html>

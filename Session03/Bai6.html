@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let Extend;
+      let Book;
+      let NameUser;
+      let BookID;
+      let Day;
+      let Status;
+      let StockQuantity;
+
+      let Total = 0;
+      let Success = 0;
+      let Reject = 0;
+      let Pending = 0;
+
+      do {
+        Extend = prompt("Có yêu cầu đặt mượn trước mới không? (có/không)");
+
+        switch (Extend) {
+          case "có":
+            Total++;
+
+            do {
+              NameUser = prompt("Hãy nhập tên bạn đọc:");
+              if (NameUser.trim() === "") {
+                alert("Không được để trống!");
+              }
+            } while (NameUser.trim() === "");
+
+            do {
+              BookID = prompt("Hãy nhập mã sách:");
+              if (BookID.trim() === "") {
+                alert("Không được để trống !");
+              }
+            } while (BookID.trim() === "");
+
+            do {
+              Book = prompt("Hãy nhập tên sách: ");
+              if (Book.trim() === "") {
+                alert("Không được để trống !");
+              }
+            } while (Book.trim() === "");
+
+            do {
+              StockQuantity = Number(
+                prompt("Số lượng thực tế đang có trong kho (số nguyên ≥ 1)"),
+              );
+              if (StockQuantity < 1 || isNaN(StockQuantity)) {
+                alert("Hãy nhập số nguyên dương");
+              }
+            } while (StockQuantity < 1 || isNaN(StockQuantity));
+
+            do {
+              Day = Number(prompt("Số ngày dự kiến chờ (số nguyên ≥ 1)"));
+              if (Day < 1 || isNaN(Day)) {
+                alert("Nhập số ngày hợp lệ");
+              }
+            } while (Day < 1 || isNaN(Day));
+
+            do {
+              Status = Number(
+                prompt(
+                  `Ưu tiên: 
+                  1.Sinh viên 
+                  2.Giảng viên-NCS
+                  3.Nhân viên thư viện Đặc cách`,
+                ),
+              );
+              if (Status != 1 && Status != 2 && Status != 3) {
+                alert("Lỗi hãy nhập lại");
+              }
+            } while (Status != 1 && Status != 2 && Status != 3);
+
+            if (Day > 45) {
+              alert("Từ chối. Thời gian chờ quá lâu (>45 ngày)");
+              Reject++;
+            } else if (Status === 3) {
+              alert("Đặt trước thành công. Ưu tiên đặc cách cao nhất");
+              Success++;
+            } else if (Status === 2 && Day <= 30) {
+              alert("Đặt trước thành công. Ưu tiên giảng viên nghiên cứu");
+              Success++;
+            } else if (Status === 1 && Day <= 21) {
+              alert("Đặt trước thành công");
+              Success++;
+            } else {
+              alert("Đặt trước tạm thời. Chờ xét duyệt thêm");
+              Pending++;
+            }
+            break;
+
+          case "không":
+            break;
+
+          default:
+            alert("Vui lòng nhập 'có' hoặc 'không'");
+            break;
+        }
+      } while (Extend != "không");
+
+      console.log("Tổng số yêu cầu đã xử lý:", Total);
+      console.log("Số yêu cầu đặt trước thành công:", Success);
+      console.log("Số yêu cầu bị từ chối:", Reject);
+      console.log("Số yêu cầu chờ xét duyệt:", Pending);
+    </script>
+  </body>
+</html>

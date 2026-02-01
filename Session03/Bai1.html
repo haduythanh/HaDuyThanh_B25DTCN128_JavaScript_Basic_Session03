@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let number;
+      do {
+        number = Number(prompt("Hôm nay có bao nhiêu lượt mượn sách?"));
+        if (isNaN(number) || number < 1) {
+          console.log("Số nguyên dương");
+        }
+      } while (isNaN(number) || number < 1);
+      for (let i = 1; i <= number; i++) {
+        let UserName = prompt("Tên người mượn");
+        let BookName = prompt("Tên sách");
+        let DayAmount = Number(prompt("Số ngày mượn (từ 1 đến 30 ngày)"));
+
+        console.log(
+          `Tên người mượn: ${UserName} | Tên sách: ${BookName} | Số ngày mượn: ${DayAmount}`,
+        );
+
+        if (DayAmount > 14) {
+          console.log(
+            "Cảnh báo: Thời gian mượn vượt quy định (tối đa 14 ngày)",
+          );
+        } else {
+          console.log("Mượn thành công");
+        }
+      }
+      console.log(`Tổng số lượt mượn ${number}`);
+    </script>
+  </body>
+</html>
